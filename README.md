@@ -1,1 +1,62 @@
-# cerenaybek.github.io
+# İzmir’i Dönüştürmek — GitHub Pages başlangıç sitesi
+
+## Yayınlama (mevcut GitHub Pages deponuz)
+1. ZIP dosyasını bilgisayarınızda bir klasöre çıkartın. ZIP dosyasının kendisini yüklemeyin.
+2. GitHub'da `cerenaybek.github.io` deponuzu açın. Var olan dosyalarınızın yedeğini alın.
+3. Deponun ana dizininde (root) **Add file → Upload files** seçeneğini açın.
+4. Çıkarttığınız klasörün İÇİNDEKİ HTML, CSS, JS ve README dosyalarını ve `images`, `videos` klasörlerini yükleyin. Bir üst klasör içine yerleştirmeyin; `index.html` doğrudan depo kökünde olmalı. GitHub boş klasör kabul etmez; gerekirse ilk görselle birlikte klasörü oluşturabilirsiniz.
+5. Commit changes ile kaydedin. Mevcut `index.html` değişecekse önce yedeğini aldığınızdan emin olun.
+6. Settings → Pages bölümünde yayın kaynağı olarak **Deploy from a branch**, `main` (veya kullanılan dal), `/ (root)` seçili olmalı. Var olan yayın ayarınız doğruysa değiştirmeyin.
+7. Actions/Pages bölümünde dağıtımın başarılı olduğunu kontrol edin. Ardından https://cerenaybek.github.io/ adresini açın.
+
+## Görselleri ekleme
+Tüm görsel alanları için önceden dosya yolları belirlendi. Aynı isimle geçerli bir WebP görseli yüklediğinizde boş alan otomatik olarak değişir. Kod değişikliği gerekmez. Yalnızca uzantıyı yeniden adlandırmak yerine görseli gerçekten WebP formatında dışa aktarın. Büyük/küçük harfler ve Türkçe karakter içermeyen dosya adları önemlidir. Görselleri önce boyutlandırın; yaklaşık 100–500 KB aralığı mobil kullanım için uygun bir hedef olabilir. Görselin önemli kısmını ortada tutun (kırpma uygulanır). Logolar kırpılmadan yerleşir.
+
+1. Depoda `images` klasörünü açın. Klasör yoksa ilk yüklemede `images` adlı klasörü bilgisayarda oluşturup dosyayı içine koyun ve klasörü kökten sürükleyerek yükleyin.
+2. Add file → Upload files ile görseli yükleyin.
+3. Commit changes. Yayın tamamlandığında sayfayı yenileyin (gerekirse Ctrl+F5).
+4. Eski görseli değiştirmek için aynı dosya yoluna yeni görseli yükleyin.
+
+| Dosya adı (images/ içinde) | Konum | Önerilen oran |
+|---|---|---|
+| logo.webp | Üst menü logo alanı | 1:1 |
+| ana-gorsel.webp | Ana kampanya görseli | 4:3 |
+| kart-yolculuk.webp | Atıktan kaynağa. — illüstrasyon | 16:9 |
+| kart-atik.webp | Bir ayrım, bin ihtimal. — illüstrasyon | 16:9 |
+| kart-etki.webp | Tüketim geçici, etkisi kalıcı. — illüstrasyon | 16:9 |
+| kart-izmir.webp | İzmir’in dönüşüm hikâyesi. — illüstrasyon | 16:9 |
+| 01-ayristirma.webp | Kaynağında ayrıştırma | 4:3 |
+| 02-toplama.webp | Toplama | 4:3 |
+| 03-tasima.webp | Taşıma | 4:3 |
+| 04-tesis.webp | Malzemeye göre ayrıştırma | 4:3 |
+| 05-donusum.webp | Geri dönüşüm ve geri kazanım | 4:3 |
+| sise-01.webp | Plastik şişe | 1:1 |
+| sise-02.webp | Ayrıştırma | 1:1 |
+| sise-03.webp | İşlenmiş malzeme | 1:1 |
+| sise-04.webp | Yeni ürün | 1:1 |
+| plastik.webp | Plastik illüstrasyonu | 16:9 |
+| kagit.webp | Kâğıt ve karton illüstrasyonu | 16:9 |
+| cam.webp | Cam illüstrasyonu | 16:9 |
+| metal.webp | Metal illüstrasyonu | 16:9 |
+| karton-zaman.webp | Karton görseli | 1:1 |
+| poset-zaman.webp | Plastik poşet görseli | 1:1 |
+| metal-zaman.webp | Alüminyum kutu görseli | 1:1 |
+| sise-zaman.webp | Plastik içecek şişesi görseli | 1:1 |
+| izdonusum.webp | İzDönüşüm tesis fotoğrafı | 16:9 |
+| donusume-evde-basla.webp | QR kodlu poşet fotoğrafı | 16:9 |
+| ekip.webp | Proje ekibi fotoğrafı | 16:9 |
+| yasar-logo.webp | Yaşar Üniversitesi logosu | 3:1 veya şeffaf logo |
+| kent-konseyi-logo.webp | İzmir Kent Konseyi logosu | 3:1 veya şeffaf logo |
+
+## Video
+`videos/geri-donusum.mp4` dosyasını gerçek MP4 formatında yükleyin. Ana sayfadaki video alanı otomatik çalışır. Video 16:9 önerilir. GitHub web yüklemesi tek dosyada boyut sınırına tabidir; büyük videolar için sıkıştırma veya daha sonra harici video bağlantısı düşünülebilir.
+
+## İletişim ve düzenleme
+`script.js` içindeki `contacts` bölümünde email, instagram ve tiktok alanları bulunuyor. Hazır olduğunda e-posta adresini ve tam https bağlantılarını boş tırnakların içine yazın. Boşken çalışmayan sahte bağlantılar gösterilmez. Renk/font ayarları `style.css` dosyasının başındaki `:root` alanında; sayfa metinleri ilgili HTML dosyasındadır. Poppins ve Lato, Google Fonts üzerinden yüklenir; bağlantı yoksa yedek sistem fontu kullanılır.
+
+## Prototip notları
+- 6 ana sayfa ve footer üzerinden erişilen kaynakça sayfası vardır.
+- Görsel, video ve iletişim alanları bilinçli olarak taslak bırakılmıştır; kaynakların doğrudan bağlantıları ve güncel yerel bilgiler yayın öncesi kontrol edilmelidir.
+- İlk iki ana sayfa yüzdesi daha önce yayımlanmış araştırmalardandır; proje anketinin sonucu değildir.
+- Bilgi testi, harita, blog ve iletişim formu bu sürümde yoktur.
+- Kurum logolarını ve fotoğrafları yalnızca gerekli kullanım izinleri varsa ekleyin.
