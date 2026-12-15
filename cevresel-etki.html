@@ -78,7 +78,15 @@
               <use href="#fish" transform="translate(858 114) scale(-.55 .55)"/>
             </g>
           </svg>
-          <figure class="debris" data-start="0" data-end="30">
+          <div class="elapsed">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"/>
+              <path d="M12 6v6l4 2.5"/>
+            </svg>
+            <label for="elapsed-time">Geçen süre</label>
+            <output id="elapsed-time" for="time" aria-live="off">İlk gün</output>
+          </div>
+          <figure class="debris" data-start="0" data-end="20">
             <svg viewBox="0 0 220 178" aria-hidden="true">
               <g id="carton" transform="rotate(-13 110 89)" stroke="#763f27" stroke-width="2.5" stroke-linejoin="round">
                 <path fill="#f7c57c" d="M41 54l82-28 56 27-81 32z"/>
@@ -94,7 +102,7 @@
             <figcaption>Karton</figcaption>
           </figure>
 
-          <figure class="debris" data-start="18" data-end="56" data-plastic>
+          <figure class="debris" data-start="26" data-end="49" data-plastic>
             <svg viewBox="0 0 220 178" aria-hidden="true">
               <g id="bag" transform="rotate(13 110 89)" stroke-linejoin="round">
                 <path fill="#e9f7dc" stroke="#195b62" stroke-width="2.6" d="M55 143l3-67 7-54 20-2 1 27q23 21 48 0l1-27 20 3 6 53 4 68-18 9-38-4-38 5z"/>
@@ -108,7 +116,7 @@
             <figcaption>Plastik poşet</figcaption>
           </figure>
 
-          <figure class="debris" data-start="40" data-end="80">
+          <figure class="debris" data-start="43" data-end="75">
             <svg viewBox="0 0 220 178" aria-hidden="true">
               <defs>
                 <linearGradient id="metal">
@@ -132,7 +140,7 @@
             <figcaption>Alüminyum kutu</figcaption>
           </figure>
 
-          <figure class="debris" data-start="60" data-end="100" data-plastic>
+          <figure class="debris" data-start="62" data-end="100" data-plastic>
             <svg viewBox="0 0 220 178" aria-hidden="true">
               <defs>
                 <linearGradient id="pet">
@@ -160,13 +168,13 @@
           </svg>
         </button>
         <div class="scale">
-          <input type="range" id="time" min="0" max="100" value="0" aria-label="Denizde geçen süre" aria-describedby="zaman-ipucu">
-          <div class="endpoints" aria-hidden="true"><span>İlk gün</span><span>Çok sonra</span></div>
+          <input type="range" id="time" min="0" max="100" value="0" aria-label="Denizde geçen süre" aria-describedby="zaman-ipucu zaman-olcegi">
+          <div class="endpoints" aria-hidden="true"><span>İlk gün</span><span>450 yıl sonra</span></div>
         </div>
       </div>
       <p class="stage" role="status">Önce karton parçalanır. Poşetten ve şişeden geriye mikroplastikler kalabilir.</p>
     </div>
-    <p class="note">Bu çizelge temsili bir sıralama gösterir. Güneş ışığı, dalgalar ve su sıcaklığı parçalanma hızını etkileyebilir.
+    <p class="note"><span id="zaman-olcegi">İlk aylardaki değişimleri görebilmeniz için çizelgede zaman önce yavaş, sonra daha hızlı ilerler.</span> Süreler tahminidir. Güneş ışığı, dalgalar ve su sıcaklığı parçalanma hızını etkileyebilir.
       <a class="citation" href="kaynakca.html#baker">Baker vd., 2017</a> · <a class="citation" href="kaynakca.html#noaa">NOAA</a>
     </p>
     <article class="bottle-story">

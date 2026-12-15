@@ -1,4 +1,4 @@
-// Zaman çizelgesindeki konumlar temsili. PET örneğinin hesabı ayrı tutulur.
+// 1973'te denize düşen PET şişe örneği, kaydırıcıdan bağımsızdır.
 const year = new Date().getFullYear();
 document.querySelector('#as-of').textContent = year;
 document.querySelector('#years-left').textContent = 450 - (year - 1973);
@@ -6,13 +6,33 @@ document.querySelector('#years-left').textContent = 450 - (year - 1973);
 const slider = document.querySelector('#time');
 const play = document.querySelector('.play');
 const caption = document.querySelector('.stage');
+const clock = document.querySelector('#elapsed-time');
+
+// İlk iki ayı görünür tutmak için ölçek kademeli olarak hızlanır.
+// 20 → 2 ay, 39–49 → 10–20 yıl, 75 → 200 yıl, 100 → 450 yıl.
+const scale = [
+  { start: 0,  value: 0,   step: 3,  unit: 'gün' },
+  { start: 20, value: 2,   step: 1,  unit: 'ay' },
+  { start: 30, value: 1,   step: 1,  unit: 'yıl' },
+  { start: 49, value: 20,  step: 5,  unit: 'yıl' },
+  { start: 65, value: 100, step: 10, unit: 'yıl' }
+];
+function elapsedTime(position) {
+  if (position === 0) return 'İlk gün';
+  const interval = scale.findLast(part => part.start <= position);
+  const amount = interval.value + (position - interval.start) * interval.step;
+  return amount + ' ' + interval.unit;
+}
+
 const stages = [
   [0, 'İlk gün dört ambalaj da biçimini koruyor.'],
-  [5, 'Karton suyu emiyor ve liflerine ayrılmaya başlıyor.'],
-  [30, 'Karton dağıldı. Güneş ve dalgalar poşeti parçalıyor.'],
-  [56, 'Poşetten mikroplastikler kaldı. Kutu aşınıyor.'],
-  [80, 'Kutu da dağıldı. Şişe küçük parçalara ayrılıyor.'],
-  [100, 'Şişe ve poşet görünmüyor ama mikroplastikler hâlâ denizde.']
+  [1, 'Karton suyu emiyor. Liflerine ayrılması yaklaşık 2 ay sürebilir.'],
+  [20, 'Karton yaklaşık 2 ayda dağıldı. Diğer üç ambalaj hâlâ denizde.'],
+  [27, 'Plastik poşetin mikroplastiklere ayrılması 10–20 yıl sürebilir.'],
+  [49, 'Poşetten geriye mikroplastikler kaldı. Alüminyum kutunun parçalanması yaklaşık 200 yıl sürebilir.'],
+  [75, 'Alüminyum kutu yaklaşık 200 yılda dağıldı. Plastik şişe hâlâ parçalanıyor.'],
+  [82, 'Plastik şişenin mikroplastiklere ayrılması yaklaşık 450 yıl sürebilir.'],
+  [100, '450 yıl sonra şişe ve poşet görünmüyor ama mikroplastikler hâlâ denizde.']
 ];
 
 function svgElement(tag, attrs = {}) {
@@ -95,9 +115,11 @@ function prepareMaterial(figure) {
 const materials = Array.from(document.querySelectorAll('.debris'), prepareMaterial);
 function render() {
   const position = slider.valueAsNumber;
+  const elapsed = elapsedTime(position);
   const [, text] = stages.findLast(([at]) => at <= position);
   slider.style.setProperty('--fill', position + '%');
-  slider.setAttribute('aria-valuetext', text);
+  clock.textContent = elapsed;
+  slider.setAttribute('aria-valuetext', elapsed);
   if (caption.textContent !== text) caption.textContent = text;
   materials.forEach(draw => draw(position));
   if (!playing) play.setAttribute('aria-label', position === 100 ? 'Baştan oynat' : 'Zamanı ilerlet');

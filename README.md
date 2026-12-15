@@ -43,7 +43,7 @@ Tüm görsel alanları için önceden dosya yolları belirlendi. Aynı isimle ge
 ## İnfografik ve zaman çizelgesi
 “Atığın Yolculuğu” sayfasında beş aşamanın altında tek bir boş alan bulunur. `images/geri-donusum-asamalari.webp` yüklendiğinde görsel kendi oranında gösterilir. İçerik değişirse `atigin-yolculugu.html` dosyasındaki `data-alt` açıklamasını da güncelleyin.
 
-“Çevresel Etki” sayfasındaki çizimler HTML içindeki SVG öğeleridir. `zaman.css` ve `zaman.js` aynı dizinde olmalıdır. Kaydırıcı, farklı malzemelerin denizdeki değişimini temsili olarak gösterir. Ölçek takvim yıllarına karşılık gelmez. PET şişe örneği, 1973 yılını ve denizde mikroplastiklere ayrılma tahminini kullanır.
+“Çevresel Etki” sayfasındaki çizimler HTML içindeki SVG öğeleridir. `zaman.css` ve `zaman.js` aynı dizinde olmalıdır. Sayaç ilk günden 450 yıla kadar ilerler. İlk aylardaki değişimlerin izlenebilmesi için zaman ölçeği kademeli olarak hızlanır. Çizimler Baker vd. (2017) Tablo 1’deki yaklaşık süreleri temel alır. Ara aşamalar temsilidir. Alttaki 1973 tarihli PET şişe örneği, kaydırıcıdan bağımsız olarak güncel yıla göre hesaplanır.
 
 ## Video
 `videos/geri-donusum.mp4` dosyasını gerçek MP4 formatında yükleyin. Ana sayfadaki video alanı otomatik çalışır. Video 16:9 önerilir. GitHub web yüklemesi tek dosyada boyut sınırına tabidir; büyük videolar için sıkıştırma veya daha sonra harici video bağlantısı düşünülebilir.
