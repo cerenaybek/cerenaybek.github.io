@@ -10,7 +10,7 @@
 7. Actions/Pages bölümünde dağıtımın başarılı olduğunu kontrol edin. Ardından https://cerenaybek.github.io/ adresini açın.
 
 ## Görselleri ekleme
-Tüm görsel alanları için önceden dosya yolları belirlendi. Aynı isimle geçerli bir WebP görseli yüklediğinizde boş alan otomatik olarak değişir. Kod değişikliği gerekmez. Yalnızca uzantıyı yeniden adlandırmak yerine görseli gerçekten WebP formatında dışa aktarın. Büyük/küçük harfler ve Türkçe karakter içermeyen dosya adları önemlidir. Görselleri önce boyutlandırın; yaklaşık 100–500 KB aralığı mobil kullanım için uygun bir hedef olabilir. Görselin önemli kısmını ortada tutun (kırpma uygulanır). Logolar kırpılmadan yerleşir.
+Tüm görsel alanları için önceden dosya yolları belirlendi. Aynı isimle geçerli bir WebP görseli yüklediğinizde boş alan otomatik olarak değişir. Kod değişikliği gerekmez. Yalnızca uzantıyı yeniden adlandırmak yerine görseli gerçekten WebP formatında dışa aktarın. Büyük/küçük harfler ve Türkçe karakter içermeyen dosya adları önemlidir. Görselleri önce boyutlandırın; yaklaşık 100–500 KB aralığı mobil kullanım için uygun bir hedef olabilir. Kart görsellerinde kırpma uygulandığı için önemli kısımları ortada tutun. İzmir sayfasındaki iki fotoğraf kendi oranında gösterilir. Kurum logoları için aşağıdaki PNG dosyalarını kullanın.
 
 1. Depoda `images` klasörünü açın. Klasör yoksa ilk yüklemede `images` adlı klasörü bilgisayarda oluşturup dosyayı içine koyun ve klasörü kökten sürükleyerek yükleyin.
 2. Add file → Upload files ile görseli yükleyin.
@@ -34,11 +34,11 @@ Tüm görsel alanları için önceden dosya yolları belirlendi. Aynı isimle ge
 | kagit.webp | Kâğıt ve karton illüstrasyonu | 16:9 |
 | cam.webp | Cam illüstrasyonu | 16:9 |
 | metal.webp | Metal illüstrasyonu | 16:9 |
-| izdonusum.webp | İzDönüşüm tesis fotoğrafı | 16:9 |
-| donusume-evde-basla.webp | QR kodlu poşet fotoğrafı | 16:9 |
+| izdonusum.webp | İzDönüşüm tesis fotoğrafı | Dikey, 1080 × 1264 |
+| donusume-evde-basla.webp | QR kodlu poşet fotoğrafı | Dikey, 399 × 501 |
 | ekip.webp | Proje ekibi fotoğrafı | 16:9 |
-| yasar-logo.webp | Yaşar Üniversitesi logosu | 3:1 veya şeffaf logo |
-| kent-konseyi-logo.webp | İzmir Kent Konseyi logosu | 3:1 veya şeffaf logo |
+| yasar-logo.png | [Yaşar Üniversitesi logosu](https://apply.yasar.edu.tr/resource/1723023286000/yasarlogo) | 500 × 500, ortada yatay logo |
+| kent-konseyi-logo.png | [İzmir Kent Konseyi logosu](https://www.izmirkentkonseyi.org.tr/assets/image/kentkonsyi-logo.png) | 114 × 114 |
 
 ## İnfografik ve zaman çizelgesi
 “Atığın Yolculuğu” sayfasında beş aşamanın altında tek bir boş alan bulunur. `images/geri-donusum-asamalari.webp` yüklendiğinde görsel kendi oranında gösterilir. İçerik değişirse `atigin-yolculugu.html` dosyasındaki `data-alt` açıklamasını da güncelleyin.
