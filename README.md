@@ -25,11 +25,7 @@ Tüm görsel alanları için önceden dosya yolları belirlendi. Aynı isimle ge
 | kart-atik.webp | Bir ayrım, bin ihtimal. — illüstrasyon | 16:9 |
 | kart-etki.webp | Tüketim geçici, etkisi kalıcı. — illüstrasyon | 16:9 |
 | kart-izmir.webp | İzmir’in dönüşüm hikâyesi. — illüstrasyon | 16:9 |
-| 01-ayristirma.webp | Kaynağında ayrıştırma | 4:3 |
-| 02-toplama.webp | Toplama | 4:3 |
-| 03-tasima.webp | Taşıma | 4:3 |
-| 04-tesis.webp | Malzemeye göre ayrıştırma | 4:3 |
-| 05-donusum.webp | Geri dönüşüm ve geri kazanım | 4:3 |
+| geri-donusum-asamalari.webp | Geri dönüşümün beş temel aşaması (tek infografik) | Serbest, kırpılmaz |
 | sise-01.webp | Plastik şişe | 1:1 |
 | sise-02.webp | Ayrıştırma | 1:1 |
 | sise-03.webp | İşlenmiş malzeme | 1:1 |
@@ -38,15 +34,16 @@ Tüm görsel alanları için önceden dosya yolları belirlendi. Aynı isimle ge
 | kagit.webp | Kâğıt ve karton illüstrasyonu | 16:9 |
 | cam.webp | Cam illüstrasyonu | 16:9 |
 | metal.webp | Metal illüstrasyonu | 16:9 |
-| karton-zaman.webp | Karton görseli | 1:1 |
-| poset-zaman.webp | Plastik poşet görseli | 1:1 |
-| metal-zaman.webp | Alüminyum kutu görseli | 1:1 |
-| sise-zaman.webp | Plastik içecek şişesi görseli | 1:1 |
 | izdonusum.webp | İzDönüşüm tesis fotoğrafı | 16:9 |
 | donusume-evde-basla.webp | QR kodlu poşet fotoğrafı | 16:9 |
 | ekip.webp | Proje ekibi fotoğrafı | 16:9 |
 | yasar-logo.webp | Yaşar Üniversitesi logosu | 3:1 veya şeffaf logo |
 | kent-konseyi-logo.webp | İzmir Kent Konseyi logosu | 3:1 veya şeffaf logo |
+
+## İnfografik ve zaman çizelgesi
+“Atığın Yolculuğu” sayfasında beş aşamanın altında tek bir boş alan bulunur. `images/geri-donusum-asamalari.webp` yüklendiğinde görsel kendi oranında gösterilir. İçerik değişirse `atigin-yolculugu.html` dosyasındaki `data-alt` açıklamasını da güncelleyin.
+
+“Çevresel Etki” sayfasındaki çizimler HTML içindeki SVG öğeleridir. `zaman.css` ve `zaman.js` aynı dizinde olmalıdır. Kaydırıcı, farklı malzemelerin denizdeki değişimini temsili olarak gösterir. Ölçek takvim yıllarına karşılık gelmez. PET şişe örneği, 1973 yılını ve denizde mikroplastiklere ayrılma tahminini kullanır.
 
 ## Video
 `videos/geri-donusum.mp4` dosyasını gerçek MP4 formatında yükleyin. Ana sayfadaki video alanı otomatik çalışır. Video 16:9 önerilir. GitHub web yüklemesi tek dosyada boyut sınırına tabidir; büyük videolar için sıkıştırma veya daha sonra harici video bağlantısı düşünülebilir.
@@ -57,6 +54,6 @@ Tüm görsel alanları için önceden dosya yolları belirlendi. Aynı isimle ge
 ## Prototip notları
 - 6 ana sayfa ve footer üzerinden erişilen kaynakça sayfası vardır.
 - Görsel, video ve iletişim alanları bilinçli olarak taslak bırakılmıştır; kaynakların doğrudan bağlantıları ve güncel yerel bilgiler yayın öncesi kontrol edilmelidir.
-- İlk iki ana sayfa yüzdesi daha önce yayımlanmış araştırmalardandır; proje anketinin sonucu değildir.
+- Ana sayfadaki iki anket oranı akademik araştırmalardan, PET şişe oranı TÜBİTAK’ın aktardığı 2014 verisinden alınmıştır. Kaynakça sayfasında oranların kapsamı ve yayın bağlantıları yer alır.
 - Bilgi testi, harita, blog ve iletişim formu bu sürümde yoktur.
 - Kurum logolarını ve fotoğrafları yalnızca gerekli kullanım izinleri varsa ekleyin.
