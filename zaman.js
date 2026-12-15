@@ -1,8 +1,3 @@
-// 1973'te denize düşen PET şişe örneği, kaydırıcıdan bağımsızdır.
-const year = new Date().getFullYear();
-document.querySelector('#as-of').textContent = year;
-document.querySelector('#years-left').textContent = 450 - (year - 1973);
-
 const slider = document.querySelector('#time');
 const play = document.querySelector('.play');
 const caption = document.querySelector('.stage');
