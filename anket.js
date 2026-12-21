@@ -1,6 +1,6 @@
 // Formun içeriğine erişmeden, yalnızca yayımlanmış toplamları oku.
 (() => {
-  const endpoint = ''; // _anket/GoogleForms.gs dağıtımının /exec adresi
+  const endpoint = 'https://script.google.com/macros/s/AKfycbzm2vkIQNCKipfeUGTzrKU29WqwNT1lhgoNFusUBC4bwXWHrs6PmKiHODv5-O-fQehx/exec'; // _anket/GoogleForms.gs dağıtımının /exec adresi
   if (!endpoint) return;
 
   const byId = id => document.getElementById('survey-' + id);
@@ -84,7 +84,14 @@
       list.append(item);
     });
     chart.replaceChildren(element('p', translate(def.question), 'survey-question'),
-      element('p', n + translate([' yanıt', ' responses']), 'survey-count'), list);
+      element('p', tr() ? 'Bu soruyu ' + n + ' kişi yanıtladı.' : n + ' people answered this question.', 'survey-count'), list);
+    const roundedTotal = counts.reduce((sum, count) => sum + Math.round(count * 1000 / n), 0);
+    if (roundedTotal !== 1000) {
+      chart.append(element('p', translate([
+        'Yuvarlama nedeniyle yüzdelerin toplamı %100’den biraz farklı olabilir.',
+        'Percentages may not add up to 100% due to rounding.'
+      ]), 'survey-count'));
+    }
   }
   function render() {
     panel.hidden = !summary || !Object.keys(summary.results).length;
@@ -101,8 +108,13 @@
     }
     if (panel.hidden) return;
     const last = topic.value;
-    const date = summary.updatedAt.toLocaleString(tr() ? 'tr-TR' : 'en-GB', {dateStyle:'medium', timeStyle:'short'});
-    byId('meta').textContent = summary.participants + translate([' katılımcı · Son güncelleme ', ' participants · Updated ']) + date;
+    const date = summary.updatedAt.toLocaleString(tr() ? 'tr-TR' : 'en-GB', {
+      day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul'
+    });
+    byId('meta').textContent = summary.participants + translate([' kişi katılımı onayladı.', ' people consented to take part.']);
+    const updated = element('time', translate(['Son güncelleme ', 'Updated ']) + date + translate([' (TSİ)', ' (İzmir time)']));
+    updated.dateTime = summary.updatedAt.toISOString();
+    byId('meta').append(document.createElement('br'), updated);
     topic.replaceChildren(...Object.keys(summary.results).map(key => new Option(translate(topics[key].title), key)));
     if (Object.hasOwn(summary.results, last)) topic.value = last;
     drawChart();
@@ -138,6 +150,9 @@
     if (Date.now() - checked >= interval) refresh();
   });
   window.addEventListener('online', refresh);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && Date.now() - checked >= interval) refresh();
+  });
   setInterval(refresh, interval);
   render();
   refresh();

@@ -18,7 +18,7 @@ function sorular_(form) {
   const frequency = ['her zaman', 'siklikla', 'bazen', 'nadiren', 'hicbir zaman'];
   const definitions = {
     home: [/evde .*ne siklikla .*ayir|evde .*ne siklikla .*ayristir/, frequency],
-    campus: [/kampus.*geri donusum kutu.*ne siklikla/, frequency.concat('kampusumde uygun geri donusum kutularinin bulunup bulunmadigini bilmiyorum')],
+    campus: [/kampus.*geri donusum kutu.*ne siklikla/, frequency.concat('kampuste uygun geri donusum kutulari olup olmadigini bilmiyorum')],
     local: [/izmir.*ambalaj atik.*bilgi edindiniz/, ['evet', 'hayir', 'emin degilim']],
     project: [/donusume evde basla.*biliyor/, ['evet duydum ve nasil isledigini biliyorum', 'evet duydum ancak nasil isledigini bilmiyorum', 'hayir daha once duymadim']]
   };
