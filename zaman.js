@@ -12,22 +12,25 @@ const scale = [
   { start: 49, value: 20,  step: 5,  unit: 'yıl' },
   { start: 65, value: 100, step: 10, unit: 'yıl' }
 ];
+const english = () => document.documentElement.lang === 'en';
 function elapsedTime(position) {
-  if (position === 0) return 'İlk gün';
+  if (position === 0) return english() ? 'Day one' : 'İlk gün';
   const interval = scale.findLast(part => part.start <= position);
   const amount = interval.value + (position - interval.start) * interval.step;
-  return amount + ' ' + interval.unit;
+  if (!english()) return amount + ' ' + interval.unit;
+  const unit = { gün: 'day', ay: 'month', yıl: 'year' }[interval.unit];
+  return amount + ' ' + unit + (amount === 1 ? '' : 's');
 }
 
 const stages = [
-  [0, 'İlk gün dört ambalaj da biçimini koruyor.'],
-  [1, 'Karton suyu emiyor. Liflerine ayrılması yaklaşık 2 ay sürebilir.'],
-  [20, 'Karton yaklaşık 2 ayda dağıldı. Diğer üç ambalaj hâlâ denizde.'],
-  [27, 'Plastik poşetin mikroplastiklere ayrılması 10–20 yıl sürebilir.'],
-  [49, 'Poşetten geriye mikroplastikler kaldı. Alüminyum kutunun parçalanması yaklaşık 200 yıl sürebilir.'],
-  [75, 'Alüminyum kutu yaklaşık 200 yılda dağıldı. Plastik şişe hâlâ parçalanıyor.'],
-  [82, 'Plastik şişenin mikroplastiklere ayrılması yaklaşık 450 yıl sürebilir.'],
-  [100, '450 yıl sonra şişe ve poşet görünmüyor ama mikroplastikler hâlâ denizde.']
+  [0, 'İlk gün dört ambalaj da biçimini koruyor.', 'On day one, all four items are still intact.'],
+  [1, 'Karton suyu emiyor. Liflerine ayrılması yaklaşık 2 ay sürebilir.', 'The cardboard absorbs water. It can take about two months for the fibres to separate.'],
+  [20, 'Karton yaklaşık 2 ayda dağıldı. Diğer üç ambalaj hâlâ denizde.', 'After about two months, the cardboard has fallen apart. The other three items are still in the sea.'],
+  [27, 'Plastik poşetin mikroplastiklere ayrılması 10–20 yıl sürebilir.', 'A plastic bag can take 10–20 years to break down into microplastics.'],
+  [49, 'Poşetten geriye mikroplastikler kaldı. Alüminyum kutunun parçalanması yaklaşık 200 yıl sürebilir.', 'Microplastics remain from the bag. The aluminium can may take about 200 years to break down.'],
+  [75, 'Alüminyum kutu yaklaşık 200 yılda dağıldı. Plastik şişe hâlâ parçalanıyor.', 'After about 200 years, the aluminium can has broken down. The plastic bottle is still breaking apart.'],
+  [82, 'Plastik şişenin mikroplastiklere ayrılması yaklaşık 450 yıl sürebilir.', 'A plastic bottle can take about 450 years to break down into microplastics.'],
+  [100, '450 yıl sonra şişe ve poşet görünmüyor ama mikroplastikler hâlâ denizde.', 'After 450 years, the bottle and bag are out of sight, but microplastics remain in the sea.']
 ];
 
 function svgElement(tag, attrs = {}) {
@@ -111,13 +114,15 @@ const materials = Array.from(document.querySelectorAll('.debris'), prepareMateri
 function render() {
   const position = slider.valueAsNumber;
   const elapsed = elapsedTime(position);
-  const [, text] = stages.findLast(([at]) => at <= position);
+  const stage = stages.findLast(([at]) => at <= position);
+  const text = stage[english() ? 2 : 1];
   slider.style.setProperty('--fill', position + '%');
   clock.textContent = elapsed;
   slider.setAttribute('aria-valuetext', elapsed);
   if (caption.textContent !== text) caption.textContent = text;
   materials.forEach(draw => draw(position));
-  if (!playing) play.setAttribute('aria-label', position === 100 ? 'Baştan oynat' : 'Zamanı ilerlet');
+  const controls = english() ? ['Play timeline', 'Pause', 'Replay'] : ['Zamanı ilerlet', 'Durdur', 'Baştan oynat'];
+  play.setAttribute('aria-label', controls[playing ? 1 : position === 100 ? 2 : 0]);
 }
 
 let playing = false;
@@ -136,7 +141,7 @@ play.addEventListener('click', () => {
   const began = performance.now();
   playing = true;
   play.classList.add('playing');
-  play.setAttribute('aria-label', 'Durdur');
+  render();
   function tick(now) {
     const position = Math.min(100, initial + Math.floor((now - began) / 150));
     if (slider.valueAsNumber !== position) {
@@ -148,6 +153,7 @@ play.addEventListener('click', () => {
   }
   frame = requestAnimationFrame(tick);
 });
+document.addEventListener('izmir:language', render);
 slider.addEventListener('pointerdown', stop);
 slider.addEventListener('input', stop);
 document.addEventListener('visibilitychange', () => {

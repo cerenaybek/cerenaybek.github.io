@@ -90,8 +90,8 @@
 }
 #time {
   --fill: 0%;
-  --rail: linear-gradient(to right, var(--green) var(--fill), #d4e5e2 var(--fill));
-  --handle: var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 8l-4 4 4 4m6-8 4 4-4 4'/%3E%3C/svg%3E") center no-repeat;
+  --rail: linear-gradient(to right, var(--green) var(--fill), var(--track-color, #d4e5e2) var(--fill));
+  --handle: var(--handle-color, var(--teal)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 8l-4 4 4 4m6-8 4 4-4 4'/%3E%3C/svg%3E") center no-repeat;
   appearance: none;
   -webkit-appearance: none;
   display: block;
@@ -184,4 +184,22 @@
 @media(forced-colors: active) {
   #time { appearance: auto; forced-color-adjust: auto }
   .play { border: 1px solid ButtonText }
+}
+
+[data-theme="dark"] .timeline { background:var(--surface) }
+[data-theme="dark"] .play { background:#266d79 }
+[data-theme="dark"] .play:hover { background:#215962 }
+[data-theme="dark"] #time { --track-color:#42646d; --handle-color:#277384 }
+[data-theme="dark"] .horizon stop:first-child { stop-color:#16354a }
+[data-theme="dark"] .horizon stop:last-child { stop-color:#607d8e }
+[data-theme="dark"] .horizon > path[fill="#9fc8c6"] { fill:#4a747d }
+[data-theme="dark"] .horizon > path[fill="#76b3b8"] { fill:#355a6c }
+[data-theme="dark"] .horizon > path[fill="#65bcca"] { fill:#256578 }
+[data-theme="dark"] .horizon > path[fill="#298c9f"] { fill:#175066 }
+[data-theme="dark"] .bay { background:#175066 }
+[data-theme="dark"] .water { background:linear-gradient(#175066, #113e54 45%, #0b3040) }
+[data-theme="dark"] .elapsed { background:#0b303e }
+html[lang="en"] .bar { font-size:clamp(.76rem,1.35vw,.9rem); padding-inline:7px }
+@media (max-width:480px) {
+  html[lang="en"] .chart-row { grid-template-columns:1fr; gap:3px; margin-bottom:14px }
 }

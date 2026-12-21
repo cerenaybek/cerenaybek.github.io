@@ -57,3 +57,18 @@ Tüm görsel alanları için önceden dosya yolları belirlendi. Aynı isimle ge
 - Ana sayfadaki iki anket oranı akademik araştırmalardan, PET şişe oranı TÜBİTAK’ın aktardığı 2014 verisinden alınmıştır. Kaynakça sayfasında oranların kapsamı ve yayın bağlantıları yer alır.
 - Bilgi testi, harita, blog ve iletişim formu bu sürümde yoktur.
 - Kurum logolarını ve fotoğrafları yalnızca gerekli kullanım izinleri varsa ekleyin.
+
+## Dil, görünüm ve anket
+
+Üst menüdeki TR ve EN düğmeleri açık sayfanın dilini değiştirir. Sayfa adresine `?lang=en` veya `?lang=tr` eklenebilir. İlk ziyarette tema cihazı izler. Dil ve tema seçimi tarayıcıda saklanır. Yeni metinleri Türkçe yazıp aynı öğenin `data-en` niteliğine İngilizcesini ekleyin. Resimler için `data-en-alt`, görsel alanları için `data-en-description`, erişilebilir adlar için `data-en-label` kullanın.
+
+Ana sayfadaki `#anket` bölümü proje anketine aittir. Katılım düğmesi Türkçe Google Formu açar. İstatistik kartları bağımsız kaynaklara dayanır. Site özet adresi tanımlanana kadar sonuçlar için bir bilgilendirme gösterir.
+
+### Anket özetini bağlama
+
+1. Formu yöneten hesapla Google Formlar'dan formun bağlı Apps Script projesini açın. [GoogleForms.gs](_anket/GoogleForms.gs) kodunu ekleyin. Mevcut kodu ve tetikleyicileri koruyun.
+2. `kurulum` işlevini bir kez çalıştırın ve izinleri kontrol edin. İşlev, katılım onayını ve dört tek seçenekli soruyu doğrular. Bir soru değişmişse `sorular_` içindeki eşleşmeyi ve `anket.js` içindeki iki dildeki seçenekleri birlikte güncelleyin. Yanıt sırası önemli değildir.
+3. Web uygulamasını form sahibinin hesabında çalışacak ve herkese yalnızca hesaplanmış özeti sunacak şekilde dağıtın. Formun düzenleme izinlerini, yanıt tablosunu ve Google Formlar'ın tüm yanıtlar özetini paylaşmayın. `/exec` adresini oturum açılmamış bir pencerede kontrol edin. Yalnızca sürüm, katılımcı sayısı, özetin hesaplandığı saat ve seçeneklerin toplamları bulunmalıdır.
+4. Dağıtımın `https://script.google.com/macros/s/…/exec` adresini [anket.js](anket.js) içindeki `endpoint` değerine girin. Ana sayfadaki `anket.js` sürümünü artırıp yayımlayın. Gerçek sonuçları Google Formlar'daki toplu sayılarla karşılaştırın.
+
+Betik beş dakikada bir izin veren katılımcıların yanıtlarını yeniden sayar. En az iki yanıt alan sorular görünür. Yüzdelerin paydası ilgili sorudaki geçerli yanıt sayısıdır. Açık ve görünür ana sayfa beş dakikada bir özeti yeniden alır. Güncelleme saati son başarılı hesaplamayı gösterir. Betik değişirse dağıtımı da güncelleyin.
