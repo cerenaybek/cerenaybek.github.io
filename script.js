@@ -44,17 +44,17 @@
   });
   nav.addEventListener('click', () => toggleMenu(false));
 
-  // Yayınlanacak iletişim adreslerini buraya ekleyin.
-  const contacts = { email: '', instagram: '', tiktok: '' };
+  // Sosyal medya bağlantılarını buraya ekleyin.
+  const contacts = { instagram: '', tiktok: '' };
   function showContacts() {
-    const area = document.querySelector('#contact-links');
+    const area = document.querySelector('#social-links');
     if (!area) return;
     area.replaceChildren();
-    for (const [key, label] of [['email', isEnglish() ? 'Email' : 'E-posta'], ['instagram','Instagram'], ['tiktok','TikTok']]) {
+    for (const [key, label] of [['instagram','Instagram'], ['tiktok','TikTok']]) {
       const value = contacts[key].trim();
       const el = document.createElement(value ? 'a' : 'span');
       if (value) {
-        el.href = key === 'email' ? 'mailto:' + value : value;
+        el.href = value;
         el.textContent = label;
       } else {
         el.className = 'pending';

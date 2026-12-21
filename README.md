@@ -36,7 +36,6 @@ Tüm görsel alanları için önceden dosya yolları belirlendi. Aynı isimle ge
 | metal.webp | Metal illüstrasyonu | 16:9 |
 | izdonusum.webp | İzDönüşüm tesis fotoğrafı | Dikey, 1080 × 1264 |
 | donusume-evde-basla.webp | QR kodlu poşet fotoğrafı | Dikey, 399 × 501 |
-| ekip.webp | Proje ekibi fotoğrafı | 16:9 |
 | yasar-logo.png | [Yaşar Üniversitesi logosu](https://apply.yasar.edu.tr/resource/1723023286000/yasarlogo) | 500 × 500, ortada yatay logo |
 | kent-konseyi-logo.png | [İzmir Kent Konseyi logosu](https://www.izmirkentkonseyi.org.tr/assets/image/kentkonsyi-logo.png) | 114 × 114 |
 
@@ -49,11 +48,13 @@ Tüm görsel alanları için önceden dosya yolları belirlendi. Aynı isimle ge
 `videos/geri-donusum.mp4` dosyasını gerçek MP4 formatında yükleyin. Ana sayfadaki video alanı otomatik çalışır. Video 16:9 önerilir. GitHub web yüklemesi tek dosyada boyut sınırına tabidir; büyük videolar için sıkıştırma veya daha sonra harici video bağlantısı düşünülebilir.
 
 ## İletişim ve düzenleme
-`script.js` içindeki `contacts` bölümünde email, instagram ve tiktok alanları bulunuyor. Hazır olduğunda e-posta adresini ve tam https bağlantılarını boş tırnakların içine yazın. Boşken çalışmayan sahte bağlantılar gösterilmez. Renk/font ayarları `style.css` dosyasının başındaki `:root` alanında; sayfa metinleri ilgili HTML dosyasındadır. Poppins ve Lato, Google Fonts üzerinden yüklenir; bağlantı yoksa yedek sistem fontu kullanılır.
+E-posta adreslerini `iletisim.html` dosyasında hem görünen metinde hem de `mailto:` bağlantısında güncelleyin. Instagram ve TikTok adresleri hazır olduğunda `script.js` içindeki `contacts` bölümüne tam bağlantıları ekleyin.
+
+Renkler ve yazı tipleri `style.css` dosyasının başındaki `:root` alanında tanımlıdır. Sayfa metinleri ilgili HTML dosyasındadır. Poppins ve Lato, Google Fonts üzerinden yüklenir. Bağlantı yoksa yedek sistem fontu kullanılır.
 
 ## Prototip notları
 - 6 ana sayfa ve footer üzerinden erişilen kaynakça sayfası vardır.
-- Görsel, video ve iletişim alanları bilinçli olarak taslak bırakılmıştır; kaynakların doğrudan bağlantıları ve güncel yerel bilgiler yayın öncesi kontrol edilmelidir.
+- Bazı görsel, video ve sosyal medya alanları taslak halindedir. Yayın öncesinde kaynak bağlantılarını ve güncel yerel bilgileri kontrol edin.
 - Ana sayfadaki iki anket oranı akademik araştırmalardan, PET şişe oranı TÜBİTAK’ın aktardığı 2014 verisinden alınmıştır. Kaynakça sayfasında oranların kapsamı ve yayın bağlantıları yer alır.
 - Bilgi testi, harita, blog ve iletişim formu bu sürümde yoktur.
 - Kurum logolarını ve fotoğrafları yalnızca gerekli kullanım izinleri varsa ekleyin.
