@@ -19,7 +19,7 @@ Tüm görsel alanları için önceden dosya yolları belirlendi. Aynı isimle ge
 
 | Dosya adı (images/ içinde) | Konum | Önerilen oran |
 |---|---|---|
-| logo.webp | Üst menü logo alanı | 1:1 |
+| logo.webp | Tüm sayfaların üst menüsündeki Transforming İzmir logosu | 1024 × 1024, şeffaf zemin |
 | ana-gorsel.webp | Ana kampanya görseli | 4:3 |
 | kart-yolculuk.webp | Atıktan kaynağa. — illüstrasyon | 16:9 |
 | kart-atik.webp | Bir ayrım, bin ihtimal. — illüstrasyon | 16:9 |

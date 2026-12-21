@@ -10,9 +10,6 @@ for (const slot of document.querySelectorAll('[data-image]')) {
   img.onload=()=>{slot.replaceChildren(img);slot.classList.add('loaded');};
   img.src=slot.dataset.image;
 }
-for (const slot of document.querySelectorAll('[data-logo]')) {
-  const img=new Image();img.alt='';img.onload=()=>slot.replaceChildren(img);img.src=slot.dataset.logo;
-}
 for (const slot of document.querySelectorAll('[data-video]')) {
   const video=document.createElement('video');video.controls=true;video.preload='metadata';video.playsInline=true;
   video.addEventListener('loadedmetadata',()=>{slot.replaceChildren(video);slot.classList.add('loaded');},{once:true});video.src=slot.dataset.video;
