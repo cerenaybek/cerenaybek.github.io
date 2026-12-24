@@ -25,7 +25,10 @@ Tüm görsel alanları için önceden dosya yolları belirlendi. Aynı isimle ge
 | kart-atik.webp | Bir ayrım, bin ihtimal. — illüstrasyon | 16:9 |
 | kart-etki.webp | Tüketim geçici, etkisi kalıcı. — illüstrasyon | 16:9 |
 | kart-izmir.webp | İzmir’in dönüşüm hikâyesi. — illüstrasyon | 16:9 |
-| geri-donusum-asamalari.webp | Geri dönüşümün beş temel aşaması (tek infografik) | Serbest, kırpılmaz |
+| geri-donusum-asamalari.webp | Geri dönüşümün beş temel aşaması, Türkçe | 2240 × 980 |
+| geri-donusum-asamalari-mobil.webp | Beş aşama, Türkçe mobil | 1080 × 2298 |
+| geri-donusum-asamalari-en.webp | Beş aşama, İngilizce | 2240 × 980 |
+| geri-donusum-asamalari-en-mobil.webp | Beş aşama, İngilizce mobil | 1080 × 2298 |
 | sise-01.webp | Plastik şişe | 1:1 |
 | sise-02.webp | Ayrıştırma | 1:1 |
 | sise-03.webp | İşlenmiş malzeme | 1:1 |
@@ -40,7 +43,7 @@ Tüm görsel alanları için önceden dosya yolları belirlendi. Aynı isimle ge
 | kent-konseyi-logo.png | [İzmir Kent Konseyi logosu](https://www.izmirkentkonseyi.org.tr/assets/image/kentkonsyi-logo.png) | 114 × 114 |
 
 ## İnfografik ve zaman çizelgesi
-“Atığın Yolculuğu” sayfasında beş aşamanın altında tek bir boş alan bulunur. `images/geri-donusum-asamalari.webp` yüklendiğinde görsel kendi oranında gösterilir. İçerik değişirse `atigin-yolculugu.html` dosyasındaki `data-alt` açıklamasını da güncelleyin.
+“Atığın Yolculuğu” sayfasındaki infografik, seçilen dile ve ekran genişliğine göre değişir. 860 piksele kadar dikey, daha geniş ekranlarda yatay sürüm gösterilir. İçerik değişirse dört görseli ve `atigin-yolculugu.html` içindeki `alt` ve `data-en-alt` açıklamalarını birlikte güncelleyin.
 
 “Çevresel Etki” sayfasındaki çizimler HTML içindeki SVG öğeleridir. `zaman.css` ve `zaman.js` aynı dizinde olmalıdır. Sayaç ilk günden 450 yıla kadar ilerler. İlk aylardaki değişimlerin izlenebilmesi için zaman ölçeği kademeli olarak hızlanır. Çizimler Baker vd. (2017) Tablo 1’deki yaklaşık süreleri temel alır. Ara aşamalar temsilidir. Alttaki 1973 tarihli PET şişe örneği, kaydırıcıdan bağımsız olarak güncel yıla göre hesaplanır.
 

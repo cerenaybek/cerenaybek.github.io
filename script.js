@@ -68,7 +68,8 @@
   const translations = [];
   for (const [key, attr] of [
     ['data-en', null], ['data-en-content', 'content'], ['data-en-label', 'aria-label'],
-    ['data-en-alt', 'alt'], ['data-en-description', 'data-alt']
+    ['data-en-alt', 'alt'], ['data-en-description', 'data-alt'],
+    ['data-en-srcset', 'srcset'], ['data-en-src', 'src']
   ]) {
     for (const el of document.querySelectorAll('[' + key + ']')) {
       const tr = attr ? el.getAttribute(attr) : el.textContent;
